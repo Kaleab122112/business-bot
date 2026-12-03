@@ -875,6 +875,19 @@ bot.action(/reject_order_(.+)/, async (ctx) => {
   return ctx.reply(`<tg-emoji emoji-id="6267000941547885720">❌</tg-emoji> ትዕዛዝ #${orderId} ውድቅ ተደርጓል፤ ለደንበኛው ማሳሰቢያ ተልኳል!`, { parse_mode: 'HTML' });
 });
 
+// ==================== 🛡️ ERROR HANDLER ====================
+bot.catch((err, ctx) => {
+  console.error(`Telegram Error for ${ctx.updateType}:`, err.message);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection:', reason.message || reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err.message);
+});
+
 bot.launch().then(() => {
   console.log('Viva P2P Exchange Bot Active with All Features!');
 });
