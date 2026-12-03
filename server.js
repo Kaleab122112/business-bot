@@ -1,3 +1,6 @@
+const dns = require('dns');
+dns.setDefaultResultOrder('ipv4first');
+
 require('dotenv').config();
 const http = require('http');
 const { Telegraf, Markup } = require('telegraf');
@@ -888,7 +891,7 @@ process.on('uncaughtException', (err) => {
   console.error('Uncaught Exception:', err.message);
 });
 
-bot.launch().then(() => {
+bot.launch({ dropPendingUpdates: true }).then(() => {
   console.log('Viva P2P Exchange Bot Active with All Features!');
 });
 
